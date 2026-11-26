@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e804f1bbfb892e47be7694e2b8a1008, type: 3}
+  m_Name: ComCuonData
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Data.FoodData
+  foodId: comCuon
+  displayName: Com Cuon
+  icon: {fileID: 1333577562607033579, guid: f8a424c77b3d06242a2db3669984ba24, type: 3}
+  prefab: {fileID: 0}
+  matchGroupId: comCuon

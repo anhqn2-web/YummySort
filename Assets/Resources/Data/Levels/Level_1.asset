@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae722fdab4e43a148a1721ea76ad6413, type: 3}
+  m_Name: Level_1
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Data.LevelData
+  levelId: 1
+  foodInstances:
+  - instanceId: 396c90fa-7f63-4bfc-8601-6f5f834ea2d0
+    foodId: banhBao
+    plateIndex: 0
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: bfb555fe-30b4-4ba8-9f79-bd536a207cc8
+    foodId: banhBao
+    plateIndex: 0
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 78d905ce-febb-4fc3-9f61-c6418173cd63
+    foodId: banhBao
+    plateIndex: 1
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 7c11891f-c25c-415d-b215-b444ccf444e0
+    foodId: banhCuon
+    plateIndex: 2
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: a944b1e7-e6c9-4f87-a809-abc9f79a97c6
+    foodId: banhCuon
+    plateIndex: 2
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 334e2db5-98b3-4aa0-9c3f-2690298115cd
+    foodId: banhCuon
+    plateIndex: 3
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: c485797a-6a59-4dac-950e-f10930a0f9f7
+    foodId: comCuon
+    plateIndex: 4
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 00df2971-9915-4f46-a294-da07f9cd4fe9
+    foodId: comCuon
+    plateIndex: 4
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: df867f6f-ab32-4d59-b969-eac40dfc091c
+    foodId: comCuon
+    plateIndex: 4
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  startTimeSeconds: 120
+  starTimeThresholds: {x: 80, y: 40}
+  enabledBoosters: []
+  coinReward: 100
