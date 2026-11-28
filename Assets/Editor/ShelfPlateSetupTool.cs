@@ -61,7 +61,8 @@ namespace YummySort.Editor
                 
                 // Create 3 slots
                 RectTransform[] slots = new RectTransform[3];
-                float[] xOffsets = { -60, 0, 60 };
+                float[] xOffsets = { -36, 0, 36 };
+                float yOffset = 10;
                 string[] slotNames = { "Left", "Center", "Right" };
 
                 for (int s = 0; s < 3; s++)
@@ -69,8 +70,8 @@ namespace YummySort.Editor
                     GameObject slotGo = new GameObject(slotNames[s]);
                     slotGo.transform.SetParent(plateGo.transform);
                     RectTransform srt = slotGo.AddComponent<RectTransform>();
-                    srt.anchoredPosition = new Vector2(xOffsets[s], 0);
-                    srt.sizeDelta = new Vector2(55, 55);
+                    srt.anchoredPosition = new Vector2(xOffsets[s], yOffset);
+                    srt.sizeDelta = new Vector2(46, 46);
                     srt.localScale = Vector3.one;
                     slots[s] = srt;
                 }
@@ -107,7 +108,7 @@ namespace YummySort.Editor
             RectTransform rt = prefab.GetComponent<RectTransform>();
             if (rt != null)
             {
-                rt.sizeDelta = new Vector2(55, 55);
+                rt.sizeDelta = new Vector2(72, 84);
                 prefab.transform.localScale = Vector3.one;
             }
             

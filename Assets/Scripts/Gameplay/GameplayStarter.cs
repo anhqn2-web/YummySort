@@ -29,11 +29,35 @@ namespace YummySort.Gameplay
 
         private void Start()
         {
-            if (levelController == null || levelData == null)
+            if (levelController == null)
             {
-                Debug.LogError("GameplayStarter: Missing references!");
+                Debug.LogError("GameplayStarter: Missing LevelController reference!");
                 return;
             }
+
+            // Load level based on PlayerPrefs or default
+            int currentLevelIndex = PlayerPrefs.GetInt("CurrentLevelIndex", 1);
+            LevelData loadedLevel = Resources.Load<LevelData>($"Data/Levels/Level_{currentLevelIndex}");
+            
+            if (loadedLevel != null)
+            {
+                levelData = loadedLevel;
+            }
+            else if (levelData == null)
+            {
+                // Try loading Level_1 as ultimate fallback
+                levelData = Resources.Load<LevelData>("Data/Levels/Level_1");
+            }
+
+            if (levelData == null)
+            {
+                Debug.LogError("GameplayStarter: No LevelData found!");
+                return;
+            }
+
+            // Sync index just in case it was loaded from field
+            PlayerPrefs.SetInt("CurrentLevelIndex", levelData.levelId > 0 ? levelData.levelId : 1);
+            PlayerPrefs.Save();
 
             // Create the lookup function
             Dictionary<string, FoodData> lookupTable = new Dictionary<string, FoodData>();

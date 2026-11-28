@@ -79,9 +79,7 @@ namespace YummySort.Managers
                     }
                     else // Back
                     {
-                        plate.AddFoodToBackLayer(runtime);
-                        view.gameObject.SetActive(false); // Hide until promoted
-                        view.SetPlate(plate, spawnData.slotIndex);
+                        plate.AddFoodToBackLayer(view, spawnData.slotIndex);
                     }
                 }
             }

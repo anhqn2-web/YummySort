@@ -90,3 +90,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::YummySort.UI.FoodItem
   blockedColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   availableColor: {r: 1, g: 1, b: 1, a: 1}
+  flyBackDuration: 0.18
+  backLayerOffsetY: 5

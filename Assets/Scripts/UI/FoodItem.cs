@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using System.Collections;
 using YummySort.Data;
 using YummySort.Gameplay;
 
@@ -18,16 +19,21 @@ namespace YummySort.UI
         [Header("Visual Settings")]
         [SerializeField] private Color blockedColor = new Color(0.3f, 0.3f, 0.3f, 0.5f);
         [SerializeField] private Color availableColor = Color.white;
+        [SerializeField] private float flyBackDuration = 0.18f;
+        [SerializeField] private float backLayerOffsetY = -6f;
 
-        private Image _image;
+        private Image _hitboxImage;
+        private Image _iconImage;
         private FoodRuntime _runtime;
         private Canvas _canvas;
+        private RectTransform _canvasRect;
         private RectTransform _rectTransform;
         private CanvasGroup _canvasGroup;
         private Transform _originalParent;
-        private Vector3 _originalPosition;
+        private Vector3 _originalLocalPosition;
         private int _originalSlotIndex;
         private ShelfPlate _currentPlate;
+        private Coroutine _flyBackCoroutine;
 
         public FoodRuntime CurrentRuntime => _runtime;
 
@@ -38,12 +44,37 @@ namespace YummySort.UI
 
         private void Awake()
         {
-            _image = GetComponent<Image>();
-            _image.preserveAspect = true;
             _rectTransform = GetComponent<RectTransform>();
+            _rectTransform.sizeDelta = new Vector2(34, 78);
+
+            _hitboxImage = GetComponent<Image>();
+            _hitboxImage.color = new Color(1, 1, 1, 0); // Transparent hitbox
+            _hitboxImage.raycastTarget = true;
+
+            // Setup Icon child
+            GameObject iconGo = new GameObject("Icon");
+            iconGo.transform.SetParent(transform);
+            RectTransform iconRt = iconGo.AddComponent<RectTransform>();
+            iconRt.anchoredPosition = Vector2.zero;
+            iconRt.sizeDelta = new Vector2(46, 46);
+            iconRt.localScale = Vector3.one;
+
+            _iconImage = iconGo.AddComponent<Image>();
+            _iconImage.preserveAspect = true;
+            _iconImage.raycastTarget = false;
+
             _canvas = GetComponentInParent<Canvas>();
+            if (_canvas != null) _canvasRect = _canvas.GetComponent<RectTransform>();
             _canvasGroup = GetComponent<CanvasGroup>();
             if (_canvasGroup == null) _canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        }
+
+        private void Start()
+        {
+            if (EventSystem.current != null)
+            {
+                EventSystem.current.pixelDragThreshold = 4;
+            }
         }
 
         public void LinkRuntime(FoodRuntime runtime)
@@ -54,11 +85,9 @@ namespace YummySort.UI
             _runtime = runtime;
             _runtime.OnStateChanged += HandleStateChanged;
 
-            if (_image == null)
-                _image = GetComponent<Image>();
+            if (_iconImage == null) Awake(); // Ensure icon image is ready
 
-            _image.sprite = runtime.Data.icon;
-            _image.preserveAspect = true;
+            _iconImage.sprite = runtime.Data.icon;
             UpdateVisuals(runtime.CurrentState);
         }
 
@@ -86,20 +115,40 @@ namespace YummySort.UI
         {
             if (_runtime == null || _runtime.CurrentState == FoodState.Blocked) return;
 
+            if (_flyBackCoroutine != null) StopCoroutine(_flyBackCoroutine);
+
             _originalParent = transform.parent;
-            _originalPosition = transform.position;
+            _originalLocalPosition = transform.localPosition;
             
+            // Capture visual size before reparenting
+            Vector3 originalLossyScale = transform.lossyScale;
+
             // Move to top layer during drag
-            transform.SetParent(_canvas.transform);
+            transform.SetParent(_canvas.transform, false);
+            
+            // Maintain visual size relative to canvas scale, plus 1.15x boost
+            float targetScale = (originalLossyScale.x / _canvas.transform.lossyScale.x) * 1.15f;
+            transform.localScale = new Vector3(targetScale, targetScale, 1f);
+            
             _canvasGroup.blocksRaycasts = false;
-            _canvasGroup.alpha = 0.7f;
+            UpdateDragPosition(eventData);
         }
 
         public void OnDrag(PointerEventData eventData)
         {
             if (_runtime == null || _runtime.CurrentState == FoodState.Blocked) return;
-            
-            _rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
+            UpdateDragPosition(eventData);
+        }
+
+        private void UpdateDragPosition(PointerEventData eventData)
+        {
+            if (_canvas == null || _canvasRect == null) return;
+
+            Camera cam = _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _canvas.worldCamera;
+            if (RectTransformUtility.ScreenPointToWorldPointInRectangle(_canvasRect, eventData.position, cam, out Vector3 worldPoint))
+            {
+                _rectTransform.position = worldPoint;
+            }
         }
 
         public void OnEndDrag(PointerEventData eventData)
@@ -107,7 +156,6 @@ namespace YummySort.UI
             if (_runtime == null || _runtime.CurrentState == FoodState.Blocked) return;
 
             _canvasGroup.blocksRaycasts = true;
-            _canvasGroup.alpha = 1f;
 
             // Check if dropped on a plate
             ShelfPlate targetPlate = null;
@@ -115,13 +163,19 @@ namespace YummySort.UI
             EventSystem.current.RaycastAll(eventData, results);
             foreach (var result in results)
             {
+                // Ignore other FoodItems when looking for the target plate
+                if (result.gameObject.GetComponentInParent<FoodItem>() != null && 
+                    result.gameObject.GetComponentInParent<FoodItem>() != this) 
+                    continue;
+
                 targetPlate = result.gameObject.GetComponentInParent<ShelfPlate>();
                 if (targetPlate != null) break;
             }
 
             if (targetPlate != null)
             {
-                int slot = targetPlate.GetFirstEmptySlot();
+                // Accept if dropped on the plate background or an empty slot
+                int slot = targetPlate.GetNearestEmptySlot(eventData.position);
                 if (slot != -1)
                 {
                     if (_currentPlate != null) _currentPlate.RemoveItem(this);
@@ -131,9 +185,66 @@ namespace YummySort.UI
                 }
             }
 
-            // Return to original
-            transform.SetParent(_originalParent);
-            transform.position = _originalPosition;
+            // Rejected or invalid: Fly back
+            StartFlyBack();
+        }
+
+        private void StartFlyBack()
+        {
+            if (_flyBackCoroutine != null) StopCoroutine(_flyBackCoroutine);
+            _flyBackCoroutine = StartCoroutine(FlyBackRoutine());
+        }
+
+        private IEnumerator FlyBackRoutine()
+        {
+            Vector3 startPos = transform.position;
+            Vector3 startScale = transform.localScale;
+            
+            float elapsed = 0;
+            while (elapsed < flyBackDuration)
+            {
+                elapsed += Time.deltaTime;
+                float t = elapsed / flyBackDuration;
+                t = t * (2 - t); // Ease out quad
+
+                // Animate in world space
+                Vector3 currentTargetPos = _originalParent.TransformPoint(Vector3.zero);
+                transform.position = Vector3.Lerp(startPos, currentTargetPos, t);
+                transform.localScale = Vector3.Lerp(startScale, Vector3.one, t);
+                yield return null;
+            }
+
+            // Snap to exact parent and local reset
+            transform.SetParent(_originalParent, false);
+            transform.localPosition = Vector3.zero;
+            transform.localScale = Vector3.one;
+            _flyBackCoroutine = null;
+        }
+
+        public void SetLayerStyle(int layer)
+        {
+            if (layer == 1) // Back layer
+            {
+                if (_iconImage != null) _iconImage.color = new Color(0.55f, 0.55f, 0.55f, 1f);
+                transform.localScale = new Vector3(0.9f, 0.9f, 1f);
+                transform.localPosition = new Vector3(0f, 15f, 0f);
+                SetRaycastTarget(false);
+                if (_runtime != null) _runtime.CurrentState = FoodState.Blocked;
+            }
+            else // Front layer
+            {
+                transform.SetAsLastSibling();
+                if (_iconImage != null) _iconImage.color = availableColor;
+                transform.localScale = Vector3.one;
+                transform.localPosition = Vector3.zero;
+                SetRaycastTarget(true);
+                if (_runtime != null) _runtime.CurrentState = FoodState.Available;
+            }
+        }
+
+        public void SetRaycastTarget(bool enabled)
+        {
+            if (_hitboxImage != null) _hitboxImage.raycastTarget = enabled;
         }
 
         public void MoveToPlate(ShelfPlate plate)
@@ -154,16 +265,16 @@ namespace YummySort.UI
 
         private void UpdateVisuals(FoodState state)
         {
-            if (_image == null) return;
+            if (_iconImage == null) return;
 
             switch (state)
             {
                 case FoodState.Blocked:
-                    _image.color = blockedColor;
+                    _iconImage.color = blockedColor;
                     break;
                 case FoodState.Available:
                 case FoodState.OnPlate:
-                    _image.color = availableColor;
+                    _iconImage.color = availableColor;
                     break;
                 case FoodState.Removed:
                 case FoodState.Matched:

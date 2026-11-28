@@ -14,55 +14,55 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::YummySort.Data.LevelData
   levelId: 1
   foodInstances:
-  - instanceId: 396c90fa-7f63-4bfc-8601-6f5f834ea2d0
+  - instanceId: a7c36a8d-246d-40f0-a8cf-c9222a19a828
     foodId: banhBao
     plateIndex: 0
     slotIndex: 0
     layer: 0
     blockerInstanceIds: []
-  - instanceId: bfb555fe-30b4-4ba8-9f79-bd536a207cc8
+  - instanceId: 67e1d299-85e9-43cd-8f89-cdb947a0670d
     foodId: banhBao
     plateIndex: 0
     slotIndex: 1
     layer: 0
     blockerInstanceIds: []
-  - instanceId: 78d905ce-febb-4fc3-9f61-c6418173cd63
+  - instanceId: 23aefdf4-e8a3-4ef1-8d59-0136dd0e9e3a
     foodId: banhBao
     plateIndex: 1
     slotIndex: 0
     layer: 0
     blockerInstanceIds: []
-  - instanceId: 7c11891f-c25c-415d-b215-b444ccf444e0
+  - instanceId: 01b3e407-d096-4def-9594-1928fbebbfeb
     foodId: banhCuon
     plateIndex: 2
     slotIndex: 0
     layer: 0
     blockerInstanceIds: []
-  - instanceId: a944b1e7-e6c9-4f87-a809-abc9f79a97c6
+  - instanceId: a9a491e9-c098-43f7-a7ce-ea63f5cbc526
     foodId: banhCuon
     plateIndex: 2
     slotIndex: 1
     layer: 0
     blockerInstanceIds: []
-  - instanceId: 334e2db5-98b3-4aa0-9c3f-2690298115cd
+  - instanceId: 9ec4fe81-9e8a-41c7-84ad-90dd82742728
     foodId: banhCuon
     plateIndex: 3
     slotIndex: 0
     layer: 0
     blockerInstanceIds: []
-  - instanceId: c485797a-6a59-4dac-950e-f10930a0f9f7
+  - instanceId: 7ef10543-f0c9-4a99-831a-275162c77ea3
     foodId: comCuon
     plateIndex: 4
     slotIndex: 0
     layer: 0
     blockerInstanceIds: []
-  - instanceId: 00df2971-9915-4f46-a294-da07f9cd4fe9
+  - instanceId: f999420f-c658-4fa0-9cc6-9ea7999934c4
     foodId: comCuon
     plateIndex: 4
     slotIndex: 1
     layer: 0
     blockerInstanceIds: []
-  - instanceId: df867f6f-ab32-4d59-b969-eac40dfc091c
+  - instanceId: 47f8039b-0c65-4dce-bc63-58798b508548
     foodId: comCuon
     plateIndex: 4
     slotIndex: 0

@@ -19,7 +19,7 @@ namespace YummySort.Gameplay
         [SerializeField] private float promotionDelay = 0.2f;
 
         private FoodItem[] _frontLayerItems = new FoodItem[3];
-        private List<FoodRuntime> _backLayerQueue = new List<FoodRuntime>();
+        private List<FoodItem> _backLayerQueue = new List<FoodItem>();
         private int _plateIndex;
 
         private static FoodItem _selectedItem;
@@ -53,10 +53,13 @@ namespace YummySort.Gameplay
             }
         }
 
-        public void AddFoodToBackLayer(FoodRuntime runtime)
+        public void AddFoodToBackLayer(FoodItem item, int slotIndex)
         {
-            _backLayerQueue.Add(runtime);
-            runtime.CurrentState = FoodState.Blocked; // Dimmed/Inactive
+            _backLayerQueue.Add(item);
+            item.transform.SetParent(slots[slotIndex], false);
+            item.transform.SetAsFirstSibling();
+            item.SetLayerStyle(1);
+            item.SetPlate(this, slotIndex);
         }
 
         public Transform GetSlot(int index)
@@ -80,9 +83,31 @@ namespace YummySort.Gameplay
             return -1;
         }
 
+        public int GetNearestEmptySlot(Vector3 worldPosition)
+        {
+            int bestSlot = -1;
+            float minDistance = float.MaxValue;
+
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (_frontLayerItems[i] != null) continue;
+
+                float dist = Vector3.Distance(worldPosition, slots[i].position);
+                if (dist < minDistance)
+                {
+                    minDistance = dist;
+                    bestSlot = i;
+                }
+            }
+            return bestSlot;
+        }
+
         public void PlaceItem(FoodItem item, int slotIndex)
         {
             if (slotIndex < 0 || slotIndex >= _frontLayerItems.Length) return;
+            
+            // Strictly enforce occupancy
+            if (_frontLayerItems[slotIndex] != null && _frontLayerItems[slotIndex] != item) return;
 
             // If item was already on this plate at another slot, clear it
             for (int i = 0; i < _frontLayerItems.Length; i++)
@@ -91,10 +116,10 @@ namespace YummySort.Gameplay
             }
 
             _frontLayerItems[slotIndex] = item;
-            item.transform.SetParent(slots[slotIndex]);
-            item.transform.localPosition = Vector3.zero;
+            item.transform.SetParent(slots[slotIndex], false);
+            item.transform.SetAsLastSibling();
+            item.SetLayerStyle(0);
             item.SetPlate(this, slotIndex);
-            item.CurrentRuntime.CurrentState = FoodState.Available;
 
             CheckForTripleMatch();
         }
@@ -179,14 +204,10 @@ namespace YummySort.Gameplay
             int itemsToPromote = Mathf.Min(_backLayerQueue.Count, 3);
             for (int i = 0; i < itemsToPromote; i++)
             {
-                var runtime = _backLayerQueue[0];
+                var item = _backLayerQueue[0];
                 _backLayerQueue.RemoveAt(0);
-
-                // We need the view for this runtime to place it in a slot
-                // This logic might need to be handled by LevelManager or a central controller
-                // because ShelfPlate doesn't know about all FoodItem views.
                 
-                OnRequestPromotion?.Invoke(this, runtime, i);
+                OnRequestPromotion?.Invoke(this, item.CurrentRuntime, i);
             }
         }
 
