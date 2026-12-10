@@ -36,11 +36,14 @@ namespace YummySort.UI
         private Coroutine _flyBackCoroutine;
 
         public FoodRuntime CurrentRuntime => _runtime;
+        public int OriginalSlotIndex => _originalSlotIndex;
 
         /// <summary>
         /// Fired when the user taps on this food item.
         /// </summary>
         public static event Action<FoodItem> OnFoodSelected;
+        public static bool IsHammerTargeting { get; set; }
+        public static bool IsWandTargeting { get; set; }
 
         private void Awake()
         {
@@ -106,6 +109,26 @@ namespace YummySort.UI
         public void OnPointerClick(PointerEventData eventData)
         {
             if (_runtime == null) return;
+
+            if (IsWandTargeting)
+            {
+                if (_currentPlate != null)
+                {
+                    // Wand can target any plate that has items, even if item clicked is front layer
+                    ShelfPlate.NotifyPlateSelected(_currentPlate);
+                }
+                return;
+            }
+
+            if (IsHammerTargeting)
+            {
+                if (_runtime.CurrentState != FoodState.Blocked)
+                {
+                    OnFoodSelected?.Invoke(this);
+                }
+                return;
+            }
+
             if (_runtime.CurrentState == FoodState.Blocked) return;
 
             OnFoodSelected?.Invoke(this);
@@ -113,6 +136,7 @@ namespace YummySort.UI
 
         public void OnBeginDrag(PointerEventData eventData)
         {
+            if (IsHammerTargeting || IsWandTargeting) return;
             if (_runtime == null || _runtime.CurrentState == FoodState.Blocked) return;
 
             if (_flyBackCoroutine != null) StopCoroutine(_flyBackCoroutine);
@@ -136,6 +160,7 @@ namespace YummySort.UI
 
         public void OnDrag(PointerEventData eventData)
         {
+            if (IsHammerTargeting) return;
             if (_runtime == null || _runtime.CurrentState == FoodState.Blocked) return;
             UpdateDragPosition(eventData);
         }
@@ -153,6 +178,7 @@ namespace YummySort.UI
 
         public void OnEndDrag(PointerEventData eventData)
         {
+            if (IsHammerTargeting) return;
             if (_runtime == null || _runtime.CurrentState == FoodState.Blocked) return;
 
             _canvasGroup.blocksRaycasts = true;
@@ -240,6 +266,64 @@ namespace YummySort.UI
                 SetRaycastTarget(true);
                 if (_runtime != null) _runtime.CurrentState = FoodState.Available;
             }
+        }
+
+        public IEnumerator SetLayerStyleRoutine(int layer, float duration)
+        {
+            Vector3 startScale = transform.localScale;
+            Vector3 startLocalPos = transform.localPosition;
+            Color startColor = _iconImage != null ? _iconImage.color : Color.white;
+
+            Vector3 targetScale;
+            Vector3 targetLocalPos;
+            Color targetColor;
+
+            if (layer == 1) // To Back
+            {
+                targetScale = new Vector3(0.9f, 0.9f, 1f);
+                targetLocalPos = new Vector3(0f, 15f, 0f);
+                targetColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+                SetRaycastTarget(false);
+                if (_runtime != null) _runtime.CurrentState = FoodState.Blocked;
+            }
+            else // To Front
+            {
+                transform.SetAsLastSibling();
+                targetScale = Vector3.one;
+                targetLocalPos = Vector3.zero;
+                targetColor = availableColor;
+                SetRaycastTarget(true);
+                if (_runtime != null) _runtime.CurrentState = FoodState.Available;
+            }
+
+            float elapsed = 0;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = elapsed / duration;
+                transform.localScale = Vector3.Lerp(startScale, targetScale, t);
+                transform.localPosition = Vector3.Lerp(startLocalPos, targetLocalPos, t);
+                if (_iconImage != null) _iconImage.color = Color.Lerp(startColor, targetColor, t);
+                yield return null;
+            }
+
+            transform.localScale = targetScale;
+            transform.localPosition = targetLocalPos;
+            if (_iconImage != null) _iconImage.color = targetColor;
+        }
+
+        public IEnumerator PlayDestroyAnimation(float duration)
+        {
+            Vector3 startScale = transform.localScale;
+            float elapsed = 0;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = elapsed / duration;
+                transform.localScale = Vector3.Lerp(startScale, Vector3.zero, t);
+                yield return null;
+            }
+            gameObject.SetActive(false);
         }
 
         public void SetRaycastTarget(bool enabled)

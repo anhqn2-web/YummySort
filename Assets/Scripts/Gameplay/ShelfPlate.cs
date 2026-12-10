@@ -28,6 +28,12 @@ namespace YummySort.Gameplay
         public bool IsFull => _frontLayerItems.All(item => item != null);
         public bool IsEmpty => _frontLayerItems.All(item => item == null) && _backLayerQueue.Count == 0;
 
+        public FoodItem[] FrontLayerItems => _frontLayerItems;
+        public List<FoodItem> BackLayerQueue => _backLayerQueue;
+
+        public static event Action<ShelfPlate> OnPlateSelected;
+        public static void NotifyPlateSelected(ShelfPlate plate) => OnPlateSelected?.Invoke(plate);
+
         public void Initialize(int index)
         {
             _plateIndex = index;
@@ -46,6 +52,12 @@ namespace YummySort.Gameplay
 
         public void OnPointerClick(UnityEngine.EventSystems.PointerEventData eventData)
         {
+            if (FoodItem.IsWandTargeting)
+            {
+                OnPlateSelected?.Invoke(this);
+                return;
+            }
+
             if (_selectedItem != null && !IsFull)
             {
                 _selectedItem.MoveToPlate(this);
@@ -124,6 +136,56 @@ namespace YummySort.Gameplay
             CheckForTripleMatch();
         }
 
+        public bool HasBackLayerItems() => _backLayerQueue.Count > 0;
+
+        public IEnumerator SwapLayersRoutine(float duration)
+        {
+            // Collect
+            List<FoodItem> oldFront = _frontLayerItems.Where(x => x != null).ToList();
+            List<FoodItem> oldBack = new List<FoodItem>(_backLayerQueue);
+
+            // Clear
+            for (int i = 0; i < _frontLayerItems.Length; i++) _frontLayerItems[i] = null;
+            _backLayerQueue.Clear();
+
+            // Swap lists
+            foreach (var item in oldBack)
+            {
+                int slot = item.OriginalSlotIndex;
+                if (slot >= 0 && slot < _frontLayerItems.Length && _frontLayerItems[slot] == null)
+                {
+                    _frontLayerItems[slot] = item;
+                }
+                else
+                {
+                    int empty = GetFirstEmptySlot();
+                    if (empty != -1) _frontLayerItems[empty] = item;
+                    else _backLayerQueue.Add(item);
+                }
+            }
+
+            foreach (var item in oldFront)
+            {
+                _backLayerQueue.Add(item);
+            }
+
+            // Animate
+            List<Coroutine> anims = new List<Coroutine>();
+            foreach (var item in _frontLayerItems)
+            {
+                if (item != null) anims.Add(StartCoroutine(item.SetLayerStyleRoutine(0, duration)));
+            }
+            foreach (var item in _backLayerQueue)
+            {
+                if (item != null) anims.Add(StartCoroutine(item.SetLayerStyleRoutine(1, duration)));
+            }
+
+            // Wait for animations
+            foreach (var anim in anims) yield return anim;
+
+            CheckForTripleMatch();
+        }
+
         public void RemoveItem(FoodItem item)
         {
             for (int i = 0; i < _frontLayerItems.Length; i++)
@@ -134,6 +196,7 @@ namespace YummySort.Gameplay
                     break;
                 }
             }
+            _backLayerQueue.Remove(item);
 
             if (_frontLayerItems.All(x => x == null))
             {
@@ -141,7 +204,7 @@ namespace YummySort.Gameplay
             }
         }
 
-        private void CheckForTripleMatch()
+        public void CheckForTripleMatch()
         {
             if (_frontLayerItems.Any(item => item == null)) return;
 
@@ -182,6 +245,9 @@ namespace YummySort.Gameplay
             }
 
             _frontLayerItems = new FoodItem[3];
+
+            // Notify Daily Task
+            Managers.DailyTaskTracker.RecordPlateServed(1);
 
             // Notify Progress
             // We need a way to notify ProgressController. 

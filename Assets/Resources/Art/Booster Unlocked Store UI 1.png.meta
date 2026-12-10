@@ -98,6 +98,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -105,10 +118,10 @@ TextureImporter:
       name: Booster Unlocked Store UI 1_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 439
-        height: 556
+        x: 10
+        y: 318
+        width: 418
+        height: 173
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -127,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 6e63e00a002ef414fb4039b7133087bf
     internalID: 0
     vertices: []
     indices: 
@@ -135,9 +148,19 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Booster Unlocked Store UI 1_0: 5471341854819377513
+      Booster Unlocked Store UI 1_1: -2111795618
+      Booster Unlocked Store UI 1_2: -1077730785
+      Booster Unlocked Store UI 1_3: -1323997997
+      Booster Unlocked Store UI 1_4: -1004677305
+      Booster Unlocked Store UI 1_5: -1078560650
+      Booster Unlocked Store UI 1_6: 816581702
+      Booster Unlocked Store UI 1_7: 550779530
+      Booster Unlocked Store UI 1_8: -114612355
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,0 +1,470 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae722fdab4e43a148a1721ea76ad6413, type: 3}
+  m_Name: Level_7
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Data.LevelData
+  levelId: 0
+  foodInstances:
+  - instanceId: 08030e44-606b-481b-b4d1-25313a8f7655
+    foodId: banhCuon
+    plateIndex: 8
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 5d115226-1e7d-4b55-abca-4e3546cb1881
+    foodId: banhBao
+    plateIndex: 0
+    slotIndex: 1
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: c96d2cd6-024f-4004-bbe9-386021879a29
+    foodId: duiGa
+    plateIndex: 0
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: be468242-2a0b-4cd4-881e-d9ffd3956552
+    foodId: banhBao
+    plateIndex: 18
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 49a1c091-c06c-4b65-a795-607d57028229
+    foodId: banhCuon
+    plateIndex: 2
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 8693f3f7-bc58-427f-b38f-865413460dde
+    foodId: banhCuon
+    plateIndex: 16
+    slotIndex: 2
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 1ab0e0df-8b9a-4a94-84d5-6d27d9c711c3
+    foodId: shushi
+    plateIndex: 15
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 930f0f21-1bcb-44a8-87ff-2b85087d9caa
+    foodId: duiGa
+    plateIndex: 2
+    slotIndex: 1
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 2c4c298e-bd17-4135-b57d-1a96fd22395c
+    foodId: shushi
+    plateIndex: 13
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 3654f3bf-ec94-4f64-a7aa-22fbd4fc9284
+    foodId: banhBao
+    plateIndex: 1
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: df730e70-b678-4b91-a3e6-ea6462932601
+    foodId: shushi
+    plateIndex: 10
+    slotIndex: 2
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: b1a452a3-9e58-400d-afa4-dd692e5b61ba
+    foodId: shushi
+    plateIndex: 2
+    slotIndex: 1
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 6f349f33-35dd-4e82-96fa-70a11fe88935
+    foodId: banhCuon
+    plateIndex: 7
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: c2f26ce7-fe0a-422c-9091-7246484f3560
+    foodId: shushi
+    plateIndex: 20
+    slotIndex: 2
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 702b88d0-e2c9-4627-b407-f465bb210eba
+    foodId: shushi
+    plateIndex: 9
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: cc071c5b-536f-4340-8719-14d062f77dbe
+    foodId: shushi
+    plateIndex: 4
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 4dbb4e3e-e7fb-47b2-a16a-0055a92bca3a
+    foodId: banhBao
+    plateIndex: 6
+    slotIndex: 2
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 527610fe-57dc-49d7-86a7-b311101efb5d
+    foodId: shushi
+    plateIndex: 8
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: b611d67a-0e31-41e0-b01d-c75434fac437
+    foodId: duiGa
+    plateIndex: 8
+    slotIndex: 1
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 3f674561-3875-46c2-bc1c-860829443291
+    foodId: banhCuon
+    plateIndex: 14
+    slotIndex: 1
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: fcf67dcc-96f7-4445-91f7-7252cab9099e
+    foodId: shushi
+    plateIndex: 11
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: bc8e127f-6693-45e0-800c-497ed026c265
+    foodId: banhCuon
+    plateIndex: 10
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 9995b34b-0c70-4eb0-8708-ed916f4a0a75
+    foodId: banhCuon
+    plateIndex: 13
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 090ca8f1-3a86-4338-9118-4a9845f37ae5
+    foodId: banhBao
+    plateIndex: 11
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: b84aa4fc-95ca-4e54-8ffe-4e4483930758
+    foodId: banhBao
+    plateIndex: 15
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 351c9ba7-a71b-474a-8b24-7f10d2573f05
+    foodId: duiGa
+    plateIndex: 16
+    slotIndex: 2
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 2d2c6b52-5c6b-4cc5-91a6-0b1434e4d224
+    foodId: duiGa
+    plateIndex: 17
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: a93b12ee-ea8a-498a-9f5d-8cb22a45547d
+    foodId: shushi
+    plateIndex: 10
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 13ce1455-6dd6-450a-bd22-b40bfa0961f1
+    foodId: shushi
+    plateIndex: 6
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 47fa6238-cc50-46e2-9c7e-0f941707d7aa
+    foodId: banhBao
+    plateIndex: 17
+    slotIndex: 1
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: b3cafec5-9a37-4f87-b91e-35c6efd725f3
+    foodId: duiGa
+    plateIndex: 11
+    slotIndex: 1
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 5603b816-eb17-415c-8537-6e9f6e99cc0e
+    foodId: banhBao
+    plateIndex: 12
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 74464343-01cc-4514-946c-43f7ffb90d97
+    foodId: duiGa
+    plateIndex: 11
+    slotIndex: 2
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: b845663e-f22b-4c94-86a6-098c46398d03
+    foodId: duiGa
+    plateIndex: 8
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: ed02b0de-4b58-4772-a8ba-4d36743d232d
+    foodId: shushi
+    plateIndex: 13
+    slotIndex: 2
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: a9747aeb-72b5-4cc1-b2d7-aff02bcb86ff
+    foodId: banhBao
+    plateIndex: 12
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: fdb1e3ca-7cc7-41cc-89d5-d832ca895c6d
+    foodId: banhBao
+    plateIndex: 6
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 5d8bc4b3-b40b-4084-81ae-85998e297467
+    foodId: banhBao
+    plateIndex: 18
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: ba5e6aa3-bd44-44e3-8f8c-84c514cfda2e
+    foodId: banhCuon
+    plateIndex: 17
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 02807633-92c8-48da-900d-a992f7081551
+    foodId: banhCuon
+    plateIndex: 16
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: d1337723-d577-4247-a521-141b14dd31df
+    foodId: duiGa
+    plateIndex: 5
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: e08c1e95-2214-4a74-99ae-3ff5fb3150c5
+    foodId: duiGa
+    plateIndex: 2
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 8cc85d5f-62eb-446c-936b-99e4450e0dc5
+    foodId: duiGa
+    plateIndex: 20
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 15baff82-9e86-41bc-afb2-27b2d27975d4
+    foodId: banhBao
+    plateIndex: 12
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 94e902cc-5d6d-4dfe-980c-d1241e60236c
+    foodId: banhCuon
+    plateIndex: 12
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 32ee0b64-671d-4278-84fc-42f113eb5bd9
+    foodId: shushi
+    plateIndex: 8
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: fc3ae6b8-4451-4024-8381-9c1c71930dff
+    foodId: banhCuon
+    plateIndex: 7
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: bbc6b42b-7ed8-4d49-936d-8eab4ff72019
+    foodId: shushi
+    plateIndex: 12
+    slotIndex: 2
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 94c02439-9ec2-4c24-abd5-4fd370a48281
+    foodId: duiGa
+    plateIndex: 20
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: e2e68ef6-8386-4cf8-8534-51f2324d2d85
+    foodId: banhCuon
+    plateIndex: 14
+    slotIndex: 2
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 1f6e0fef-9294-421b-ad04-5f612fcb935d
+    foodId: banhCuon
+    plateIndex: 9
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: e275f525-ca92-4e31-a8f9-587336bdb821
+    foodId: banhCuon
+    plateIndex: 5
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: dd2d768d-76e6-4dc1-8658-540e70e28d29
+    foodId: shushi
+    plateIndex: 0
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: ebb4bb70-7204-4d0f-9977-702532651acb
+    foodId: shushi
+    plateIndex: 10
+    slotIndex: 1
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 6e717ed6-d64d-4677-9570-9420b4b25f96
+    foodId: banhBao
+    plateIndex: 14
+    slotIndex: 1
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 809338a7-b4f1-4387-8e58-a34cc887a210
+    foodId: banhCuon
+    plateIndex: 1
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: bcd8cab8-7be4-43fb-86c0-84c25fc2d766
+    foodId: banhBao
+    plateIndex: 6
+    slotIndex: 2
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 6e920927-b838-4a69-998b-68a8faadf3b2
+    foodId: duiGa
+    plateIndex: 17
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 9ee6cbb0-3b9f-41c6-bc92-1c4fcad40ca0
+    foodId: duiGa
+    plateIndex: 13
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 9d876327-1265-4b4c-aab1-4a95b9a81640
+    foodId: banhCuon
+    plateIndex: 9
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 09bb235b-5e3b-4286-8d67-a33c6af3362b
+    foodId: banhCuon
+    plateIndex: 9
+    slotIndex: 1
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 9fffeb8a-2e19-428b-a116-1996fd3cc071
+    foodId: banhCuon
+    plateIndex: 14
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: a1994644-c4b3-4387-8cde-43ea886df554
+    foodId: banhCuon
+    plateIndex: 2
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 5f6ebd3a-839d-4272-9920-482da84ab177
+    foodId: shushi
+    plateIndex: 1
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: f29e1305-36fc-4130-b5f6-b44e25809214
+    foodId: banhBao
+    plateIndex: 11
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 6a2b11a6-f39d-44dc-8ef8-d21b43dcdafb
+    foodId: shushi
+    plateIndex: 17
+    slotIndex: 2
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: dbae1609-9fb6-419f-9465-7704655a8805
+    foodId: duiGa
+    plateIndex: 19
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 6b2ba1ab-f3c6-44f1-8303-f117531c6b5a
+    foodId: banhBao
+    plateIndex: 0
+    slotIndex: 1
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 793fd427-596c-48a8-9229-91339fe40641
+    foodId: banhBao
+    plateIndex: 13
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 06b8c43a-3520-44ea-9e78-38d674a24170
+    foodId: duiGa
+    plateIndex: 5
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 19f09db7-8f7b-4733-ae1c-c1fa30650512
+    foodId: banhCuon
+    plateIndex: 16
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 4db6c443-8ec8-4f62-aced-0697d78d7c41
+    foodId: duiGa
+    plateIndex: 4
+    slotIndex: 2
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: f338a45b-4e15-4066-8349-5f3cd82ddc01
+    foodId: banhCuon
+    plateIndex: 16
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: b682ea59-9eb4-40b0-81fa-632f618e914f
+    foodId: banhBao
+    plateIndex: 4
+    slotIndex: 0
+    layer: 2
+    blockerInstanceIds: []
+  - instanceId: 9e6bf94a-c805-4642-a70b-b04b742ce9dc
+    foodId: duiGa
+    plateIndex: 9
+    slotIndex: 2
+    layer: 2
+    blockerInstanceIds: []
+  startTimeSeconds: 120
+  starTimeThresholds: {x: 80, y: 40}
+  enabledBoosters: []
+  coinReward: 100

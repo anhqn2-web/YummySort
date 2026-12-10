@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &618994497581804321
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1209547577070404806}
+  - component: {fileID: 6228912127276311199}
+  - component: {fileID: 150049404237672659}
+  - component: {fileID: 299292123292675864}
+  - component: {fileID: 2231543148104596815}
+  - component: {fileID: 4451502728426882282}
+  m_Layer: 0
+  m_Name: GameSystems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1209547577070404806
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618994497581804321}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6228912127276311199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618994497581804321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5b23731ae4ff5341a37ee7601e3f285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Managers.LevelManager
+  foodItemPrefab: {fileID: 1221020225043063122, guid: c35669ffd605ad54a834c0d3720cf8a5, type: 3}
+  shelfRoot: {fileID: 0}
+--- !u!114 &150049404237672659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618994497581804321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2155dc1eda722f408eb21f1dedc9ede, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Managers.LevelController
+  levelManager: {fileID: 6228912127276311199}
+  timerController: {fileID: 299292123292675864}
+--- !u!114 &299292123292675864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618994497581804321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c19604575f4fb14f9a5f64250e537d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Gameplay.TimerController
+--- !u!114 &2231543148104596815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618994497581804321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c02c72c16600d1d49bef54ad483f8726, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Gameplay.GameplayStarter
+  levelController: {fileID: 150049404237672659}
+  levelData: {fileID: 11400000, guid: 97dcb8692d48db04185682872b0068bb, type: 2}
+  foodRegistry:
+  - {fileID: 11400000, guid: ece09db8f85cbfd48b40ec4c841f7050, type: 2}
+  - {fileID: 11400000, guid: 62d270ce1e6457049b73953e77057429, type: 2}
+  - {fileID: 11400000, guid: 63b71f6b333745649bf3f1c3f69f566d, type: 2}
+  - {fileID: 11400000, guid: 9067f8f3bb10e134980e10b8429122fc, type: 2}
+  - {fileID: 11400000, guid: 8ffffc32667cd0d41856664cc2bb0da9, type: 2}
+  hud: {fileID: 0}
+  popupController: {fileID: 0}
+--- !u!114 &4451502728426882282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618994497581804321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba871b7b47d8a046a8b0887d37ed556, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.UI.PopupManager
+  winPanel: {fileID: 0}
+  losePanel: {fileID: 0}
+  pausePanel: {fileID: 0}
+  winTimeText: {fileID: 0}
+  loseMessageText: {fileID: 0}

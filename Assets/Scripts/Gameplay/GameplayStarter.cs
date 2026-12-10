@@ -4,15 +4,16 @@ using UnityEngine.SceneManagement;
 using YummySort.Data;
 using YummySort.Managers;
 using YummySort.UI;
-using YummySort.Gameplay;
 
 namespace YummySort.Gameplay
 {
     /// <summary>
-    /// Simple entry point to kick off the gameplay loop.
+    /// Simple entry point to kick off the gameplay loop per scene load.
     /// </summary>
-    public class GameplayStarter : Singleton<GameplayStarter>
+    public class GameplayStarter : MonoBehaviour
     {
+        public static GameplayStarter Instance { get; private set; }
+
         [Header("References")]
         [SerializeField] private LevelController levelController;
         [SerializeField] private LevelData levelData;
@@ -22,9 +23,9 @@ namespace YummySort.Gameplay
         [SerializeField] private GameplayHUD hud;
         [SerializeField] private PopupController popupController;
 
-        protected override void Awake()
+        private void Awake()
         {
-            base.Awake();
+            Instance = this;
         }
 
         private void Start()
@@ -35,17 +36,15 @@ namespace YummySort.Gameplay
                 return;
             }
 
-            // Load level based on PlayerPrefs or default
             int currentLevelIndex = PlayerPrefs.GetInt("CurrentLevelIndex", 1);
             LevelData loadedLevel = Resources.Load<LevelData>($"Data/Levels/Level_{currentLevelIndex}");
-            
+
             if (loadedLevel != null)
             {
                 levelData = loadedLevel;
             }
             else if (levelData == null)
             {
-                // Try loading Level_1 as ultimate fallback
                 levelData = Resources.Load<LevelData>("Data/Levels/Level_1");
             }
 
@@ -55,11 +54,21 @@ namespace YummySort.Gameplay
                 return;
             }
 
-            // Sync index just in case it was loaded from field
-            PlayerPrefs.SetInt("CurrentLevelIndex", levelData.levelId > 0 ? levelData.levelId : 1);
+            int finalLevelId = levelData.levelId;
+            if (finalLevelId <= 0)
+            {
+                string n = levelData.name;
+                if (n.Contains("_"))
+                {
+                    string suffix = n.Substring(n.LastIndexOf('_') + 1);
+                    int.TryParse(suffix, out finalLevelId);
+                }
+            }
+            if (finalLevelId <= 0) finalLevelId = currentLevelIndex;
+
+            PlayerPrefs.SetInt("CurrentLevelIndex", finalLevelId > 0 ? finalLevelId : 1);
             PlayerPrefs.Save();
 
-            // Create the lookup function
             Dictionary<string, FoodData> lookupTable = new Dictionary<string, FoodData>();
             foreach (var food in foodRegistry)
             {
@@ -69,23 +78,22 @@ namespace YummySort.Gameplay
                 }
             }
 
-            levelController.StartLevel(levelData, (id) => 
+            levelController.StartLevel(levelData, (id) =>
             {
                 lookupTable.TryGetValue(id, out var data);
                 return data;
             });
 
-            // Initialize UI
             if (hud != null)
                 hud.Initialize(levelData, levelController.TimerController, levelController.LevelManager.ProgressController, levelController);
-            
+
             if (popupController != null)
                 popupController.Initialize(levelController);
         }
 
         public void RestartCurrentLevel()
         {
-            // Simple scene reload to reset all states
+            Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
