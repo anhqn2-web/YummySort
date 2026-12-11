@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{b8705fe0-d0fd-4e76-b124-ee7a6b958400}">
+		<property name="assetPath">
+			<value>impactWood_medium_004.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.33267573696145125</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{8c1c1fa9-423f-4a7b-af63-db5090a47ad4}</destination>
+		</relationship>
+	</object>
+</objects>

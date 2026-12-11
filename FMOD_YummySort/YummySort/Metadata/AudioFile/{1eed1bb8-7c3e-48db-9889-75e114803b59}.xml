@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{1eed1bb8-7c3e-48db-9889-75e114803b59}">
+		<property name="assetPath">
+			<value>switch16.ogg</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.3585034013605442</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{8c1c1fa9-423f-4a7b-af63-db5090a47ad4}</destination>
+		</relationship>
+	</object>
+</objects>

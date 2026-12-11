@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{af2436f6-8f4d-4f16-b3e4-3ad89b9770a5}">
+		<property name="assetPath">
+			<value>freesound_community-negative_beeps-6008.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>24</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.296</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{8c1c1fa9-423f-4a7b-af63-db5090a47ad4}</destination>
+		</relationship>
+	</object>
+</objects>

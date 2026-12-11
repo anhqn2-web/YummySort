@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Bank" id="{2c1856a6-b301-45e8-a628-9aae1687ab32}">
+		<property name="name">
+			<value>Master</value>
+		</property>
+		<property name="isMasterBank">
+			<value>true</value>
+		</property>
+		<relationship name="folder">
+			<destination>{43ba2679-acc3-4831-8d28-880cb339051a}</destination>
+		</relationship>
+	</object>
+</objects>

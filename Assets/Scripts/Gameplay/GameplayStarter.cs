@@ -70,16 +70,32 @@ namespace YummySort.Gameplay
             PlayerPrefs.Save();
 
             Dictionary<string, FoodData> lookupTable = new Dictionary<string, FoodData>();
-            foreach (var food in foodRegistry)
+            if (foodRegistry != null)
             {
-                if (food != null && !lookupTable.ContainsKey(food.foodId))
+                foreach (var food in foodRegistry)
                 {
-                    lookupTable.Add(food.foodId, food);
+                    if (food != null && !string.IsNullOrEmpty(food.foodId) && !lookupTable.ContainsKey(food.foodId))
+                    {
+                        lookupTable.Add(food.foodId, food);
+                    }
+                }
+            }
+
+            FoodData[] resourceFoods = Resources.LoadAll<FoodData>("Data/Foods");
+            if (resourceFoods != null)
+            {
+                foreach (var food in resourceFoods)
+                {
+                    if (food != null && !string.IsNullOrEmpty(food.foodId) && !lookupTable.ContainsKey(food.foodId))
+                    {
+                        lookupTable.Add(food.foodId, food);
+                    }
                 }
             }
 
             levelController.StartLevel(levelData, (id) =>
             {
+                if (string.IsNullOrEmpty(id)) return null;
                 lookupTable.TryGetValue(id, out var data);
                 return data;
             });

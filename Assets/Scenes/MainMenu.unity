@@ -2180,7 +2180,19 @@ MonoBehaviour:
   defaultValue: 1
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1068672119}
+        m_TargetAssemblyTypeName: YummySort.UI.SettingsAudioBridge, Assembly-CSharp
+        m_MethodName: OnMusicToggleChanged
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &425775334
 GameObject:
   m_ObjectHideFlags: 0
@@ -2841,7 +2853,19 @@ MonoBehaviour:
   defaultValue: 1
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1068672119}
+        m_TargetAssemblyTypeName: YummySort.UI.SettingsAudioBridge, Assembly-CSharp
+        m_MethodName: OnVibrateToggleChanged
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &602092523
 GameObject:
   m_ObjectHideFlags: 0
@@ -3451,7 +3475,7 @@ GameObject:
   m_Component:
   - component: {fileID: 694240826}
   - component: {fileID: 694240825}
-  - component: {fileID: 694240824}
+  - component: {fileID: 694240827}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3459,14 +3483,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &694240824
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 694240823}
-  m_Enabled: 1
 --- !u!20 &694240825
 Camera:
   m_ObjectHideFlags: 0
@@ -3533,6 +3549,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &694240827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 694240823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &702246714
 GameObject:
   m_ObjectHideFlags: 0
@@ -4174,6 +4204,122 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 901095307}
   m_CullTransparentMesh: 1
+--- !u!1 &901949248
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 901949250}
+  - component: {fileID: 901949249}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &901949249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901949248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ae19b1921bd19943858a3f183f7d4ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Managers.AudioManager
+  mainBgmEvent:
+    Guid:
+      Data1: -1546729999
+      Data2: 1193494441
+      Data3: -654894918
+      Data4: -1625584909
+    Path: event:/BGM/MainTheme
+  buttonClickEvent:
+    Guid:
+      Data1: 934006487
+      Data2: 1253081951
+      Data3: 1400146859
+      Data4: -757176761
+    Path: event:/SFX/UI_Click
+  pickFoodEvent:
+    Guid:
+      Data1: -2046578512
+      Data2: 1321535262
+      Data3: 1206788027
+      Data4: 1959940481
+    Path: event:/SFX/Food_Pick
+  dropFoodEvent:
+    Guid:
+      Data1: -77124751
+      Data2: 1125226081
+      Data3: 153244345
+      Data4: 1533948942
+    Path: event:/SFX/Food_Drop
+  invalidMoveEvent:
+    Guid:
+      Data1: 2109391488
+      Data2: 1231048957
+      Data3: -1781997895
+      Data4: -748368039
+    Path: event:/SFX/Food_Invalid
+  tripleMatchEvent:
+    Guid:
+      Data1: -835185091
+      Data2: 1202284244
+      Data3: 1186104465
+      Data4: 264730635
+    Path: event:/SFX/Triple_Match
+  boosterWandEvent:
+    Guid:
+      Data1: 521008629
+      Data2: 1248446400
+      Data3: -1961224772
+      Data4: -627448103
+    Path: event:/SFX/Booster_Wand
+  boosterHammerEvent:
+    Guid:
+      Data1: 1770534964
+      Data2: 1089912176
+      Data3: 1213933197
+      Data4: -1998738826
+    Path: event:/SFX/Booster_Hammer
+  winEvent:
+    Guid:
+      Data1: 1754771766
+      Data2: 1239714254
+      Data3: -358995325
+      Data4: -335389257
+    Path: event:/SFX/Level_Win
+  loseEvent:
+    Guid:
+      Data1: -1984495298
+      Data2: 1084820129
+      Data3: -259624570
+      Data4: 796849627
+    Path: event:/SFX/Level_Lose
+  musicBusPath: bus:/Music
+  sfxBusPath: bus:/SFX
+--- !u!4 &901949250
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901949248}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -126.48228, y: -811.22943, z: -1431.2507}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &916221188
 GameObject:
   m_ObjectHideFlags: 0
@@ -4650,6 +4796,7 @@ GameObject:
   - component: {fileID: 1068672117}
   - component: {fileID: 1068672116}
   - component: {fileID: 1068672118}
+  - component: {fileID: 1068672119}
   m_Layer: 0
   m_Name: SettingsPanel
   m_TagString: Untagged
@@ -4731,6 +4878,18 @@ MonoBehaviour:
   startScaleMultiplier: 0.25
   overshootMultiplier: 1.15
   undershootMultiplier: 0.94
+--- !u!114 &1068672119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068672114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38d285cc4c4555549ba649b2afb9b62b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.UI.SettingsAudioBridge
 --- !u!1 &1070330833
 GameObject:
   m_ObjectHideFlags: 0
@@ -5330,7 +5489,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5432690150250731861, guid: 8b83aa4299dec0641933ae6d72d636e0, type: 3}
+  m_Sprite: {fileID: 3231722062718353047, guid: c0164a26514982d49a9cb5b4b74a4822, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6824,7 +6983,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5432690150250731861, guid: 8b83aa4299dec0641933ae6d72d636e0, type: 3}
+  m_Sprite: {fileID: 3231722062718353047, guid: c0164a26514982d49a9cb5b4b74a4822, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8672,7 +8831,19 @@ MonoBehaviour:
   defaultValue: 1
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1068672119}
+        m_TargetAssemblyTypeName: YummySort.UI.SettingsAudioBridge, Assembly-CSharp
+        m_MethodName: OnSoundToggleChanged
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1802196428
 GameObject:
   m_ObjectHideFlags: 0
@@ -9840,3 +10011,4 @@ SceneRoots:
   - {fileID: 1153852837}
   - {fileID: 602092525}
   - {fileID: 87612500}
+  - {fileID: 901949250}

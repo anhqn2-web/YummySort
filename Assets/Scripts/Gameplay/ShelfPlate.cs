@@ -206,10 +206,9 @@ namespace YummySort.Gameplay
 
         public void CheckForTripleMatch()
         {
-            if (_frontLayerItems.Any(item => item == null)) return;
-
+            if (_frontLayerItems.Any(item => item == null || item.CurrentRuntime == null || item.CurrentRuntime.Data == null)) return;
             string groupId = _frontLayerItems[0].CurrentRuntime.Data.matchGroupId;
-            if (_frontLayerItems.All(item => item != null && item.CurrentRuntime.Data.matchGroupId == groupId))
+            if (_frontLayerItems.All(item => item.CurrentRuntime.Data.matchGroupId == groupId))
             {
                 StartCoroutine(ProcessMatch());
             }
@@ -249,11 +248,6 @@ namespace YummySort.Gameplay
             // Notify Daily Task
             Managers.DailyTaskTracker.RecordPlateServed(1);
 
-            // Notify Progress
-            // We need a way to notify ProgressController. 
-            // In the original code, LevelManager/ProgressController listened to FoodRuntime.OnStateChanged.
-            // That should still work if we set state to Removed.
-
             // Promote back layer
             yield return new WaitForSeconds(promotionDelay);
             PromoteBackLayer();
@@ -263,10 +257,6 @@ namespace YummySort.Gameplay
         {
             if (_backLayerQueue.Count == 0) return;
 
-            // Simple promotion: move items from back queue to front slots
-            // The requirement says "promotes forward when the front layer becomes completely empty"
-            // Let's assume we promote up to 3 items.
-            
             int itemsToPromote = Mathf.Min(_backLayerQueue.Count, 3);
             for (int i = 0; i < itemsToPromote; i++)
             {

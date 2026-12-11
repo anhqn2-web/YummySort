@@ -1,4 +1,6 @@
 using UnityEngine;
+using FMODUnity;
+using FMOD.Studio;
 
 namespace YummySort.Managers
 {
@@ -6,40 +8,33 @@ namespace YummySort.Managers
     {
         public static AudioManager Instance { get; private set; }
 
-        private const string SOUND_KEY = "Setting_Sound";
+        [Header("Background Music (FMOD)")]
+        [SerializeField] private EventReference mainBgmEvent;
+
+        [Header("UI & Gameplay SFX (FMOD)")]
+        [SerializeField] private EventReference buttonClickEvent;
+        [SerializeField] private EventReference pickFoodEvent;
+        [SerializeField] private EventReference dropFoodEvent;
+        [SerializeField] private EventReference invalidMoveEvent;
+        [SerializeField] private EventReference tripleMatchEvent;
+        [SerializeField] private EventReference boosterWandEvent;
+        [SerializeField] private EventReference boosterHammerEvent;
+        [SerializeField] private EventReference winEvent;
+        [SerializeField] private EventReference loseEvent;
+
+        [Header("Mixer Buses")]
+        [SerializeField] private string musicBusPath = "bus:/Music";
+        [SerializeField] private string sfxBusPath = "bus:/SFX";
+
         private const string MUSIC_KEY = "Setting_Music";
-        private const string VIBRATE_KEY = "Setting_Vibrate";
+        private const string SFX_KEY = "Setting_Sound";
+        private EventInstance _bgmInstance;
+        private Bus _musicBus;
+        private Bus _sfxBus;
+        private bool _busesInitialized;
 
-        [Header("Audio Sources")]
-        [SerializeField] private AudioSource musicSource;
-        [SerializeField] private AudioSource sfxSource;
-
-        [Header("Clips")]
-        [SerializeField] private AudioClip buttonClickClip;
-
-        private bool _soundEnabled;
-        private bool _musicEnabled;
-        private bool _vibrateEnabled;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void AutoCreate()
-        {
-            if (Instance != null) return;
-            GameObject go = new GameObject("AudioManager");
-            Instance = go.AddComponent<AudioManager>();
-            
-            GameObject musicGo = new GameObject("MusicSource");
-            musicGo.transform.SetParent(go.transform);
-            Instance.musicSource = musicGo.AddComponent<AudioSource>();
-            Instance.musicSource.loop = true;
-
-            GameObject sfxGo = new GameObject("SFXSource");
-            sfxGo.transform.SetParent(go.transform);
-            Instance.sfxSource = sfxGo.AddComponent<AudioSource>();
-            Instance.sfxSource.playOnAwake = false;
-
-            DontDestroyOnLoad(go);
-        }
+        public bool IsMusicEnabled { get; private set; }
+        public bool IsSFXEnabled { get; private set; }
 
         private void Awake()
         {
@@ -48,77 +43,120 @@ namespace YummySort.Managers
                 Destroy(gameObject);
                 return;
             }
+
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            InitBuses();
             LoadSettings();
+        }
+
+        private void Start()
+        {
+            StartBGM();
+        }
+
+        private void InitBuses()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(musicBusPath))
+                    _musicBus = RuntimeManager.GetBus(musicBusPath);
+                if (!string.IsNullOrEmpty(sfxBusPath))
+                    _sfxBus = RuntimeManager.GetBus(sfxBusPath);
+                _busesInitialized = true;
+            }
+            catch (BusNotFoundException e)
+            {
+                Debug.LogWarning($"[AudioManager] Chưa tìm thấy Bus trong FMOD Bank: {e.Message}");
+            }
         }
 
         private void LoadSettings()
         {
-            _soundEnabled = PlayerPrefs.GetInt(SOUND_KEY, 1) == 1;
-            _musicEnabled = PlayerPrefs.GetInt(MUSIC_KEY, 1) == 1;
-            _vibrateEnabled = PlayerPrefs.GetInt(VIBRATE_KEY, 1) == 1;
+            IsMusicEnabled = PlayerPrefs.GetInt(MUSIC_KEY, 1) == 1;
+            IsSFXEnabled = PlayerPrefs.GetInt(SFX_KEY, 1) == 1;
 
-            ApplyMusic();
+            ApplyBusStates();
         }
 
-        public void SetSound(bool enabled)
+        private void ApplyBusStates()
         {
-            _soundEnabled = enabled;
-            PlayerPrefs.SetInt(SOUND_KEY, _soundEnabled ? 1 : 0);
+            if (!_busesInitialized) return;
+
+            if (_musicBus.isValid()) _musicBus.setMute(!IsMusicEnabled);
+            if (_sfxBus.isValid()) _sfxBus.setMute(!IsSFXEnabled);
+        }
+
+        public void SetMusicEnabled(bool enabled)
+        {
+            IsMusicEnabled = enabled;
+            PlayerPrefs.SetInt(MUSIC_KEY, enabled ? 1 : 0);
             PlayerPrefs.Save();
+
+            if (_busesInitialized && _musicBus.isValid())
+                _musicBus.setMute(!enabled);
         }
 
-        public void SetMusic(bool enabled)
+        public void SetSFXEnabled(bool enabled)
         {
-            _musicEnabled = enabled;
-            PlayerPrefs.SetInt(MUSIC_KEY, _musicEnabled ? 1 : 0);
+            IsSFXEnabled = enabled;
+            PlayerPrefs.SetInt(SFX_KEY, enabled ? 1 : 0);
             PlayerPrefs.Save();
-            ApplyMusic();
+
+            if (_busesInitialized && _sfxBus.isValid())
+                _sfxBus.setMute(!enabled);
         }
 
-        public void SetVibrate(bool enabled)
+        public void StartBGM()
         {
-            _vibrateEnabled = enabled;
-            PlayerPrefs.SetInt(VIBRATE_KEY, _vibrateEnabled ? 1 : 0);
-            PlayerPrefs.Save();
-        }
+            if (mainBgmEvent.IsNull) return;
 
-        private void ApplyMusic()
-        {
-            if (musicSource != null)
+            if (_bgmInstance.isValid())
             {
-                musicSource.mute = !_musicEnabled;
-                if (_musicEnabled && !musicSource.isPlaying && musicSource.clip != null)
-                {
-                    musicSource.Play();
-                }
+                _bgmInstance.getPlaybackState(out PLAYBACK_STATE state);
+                if (state == PLAYBACK_STATE.PLAYING) return;
             }
-        }
-
-        public void PlayButtonClick()
-        {
-            if (buttonClickClip != null)
+            else
             {
-                PlaySFX(buttonClickClip);
+                _bgmInstance = RuntimeManager.CreateInstance(mainBgmEvent);
             }
+
+            _bgmInstance.start();
         }
 
-        public void PlaySFX(AudioClip clip)
+        public void PlayOneShot(EventReference eventRef)
         {
-            if (_soundEnabled && sfxSource != null && clip != null)
-            {
-                sfxSource.PlayOneShot(clip);
-            }
+            if (!IsSFXEnabled || eventRef.IsNull) return;
+            RuntimeManager.PlayOneShot(eventRef);
         }
 
-        public void TriggerVibrate()
+        public void PlayButtonClick() => PlayOneShot(buttonClickEvent);
+        public void PlayPickFood() => PlayOneShot(pickFoodEvent);
+        public void PlayDropFood() => PlayOneShot(dropFoodEvent);
+        public void PlayInvalidMove() => PlayOneShot(invalidMoveEvent);
+
+        public void PlayTripleMatch(int comboCount = 0)
         {
-            if (_vibrateEnabled)
+            if (!IsSFXEnabled || tripleMatchEvent.IsNull) return;
+
+            EventInstance instance = RuntimeManager.CreateInstance(tripleMatchEvent);
+            instance.setParameterByName("Combo", comboCount);
+            instance.start();
+            instance.release();
+        }
+
+        public void PlayBoosterWand() => PlayOneShot(boosterWandEvent);
+        public void PlayBoosterHammer() => PlayOneShot(boosterHammerEvent);
+        public void PlayWin() => PlayOneShot(winEvent);
+        public void PlayLose() => PlayOneShot(loseEvent);
+
+        private void OnDestroy()
+        {
+            if (_bgmInstance.isValid())
             {
-#if UNITY_ANDROID || UNITY_IOS
-                Handheld.Vibrate();
-#endif
+                _bgmInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                _bgmInstance.release();
             }
         }
     }

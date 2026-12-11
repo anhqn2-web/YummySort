@@ -1,11 +1,12 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using System.Collections;
 using YummySort.Data;
 using YummySort.Gameplay;
+using YummySort.Managers;
 
 namespace YummySort.UI
 {
@@ -65,10 +66,10 @@ namespace YummySort.UI
             _iconImage = iconGo.AddComponent<Image>();
             _iconImage.preserveAspect = true;
             _iconImage.raycastTarget = false;
+            _iconImage.enabled = false;
 
             _canvas = GetComponentInParent<Canvas>();
             if (_canvas != null) _canvasRect = _canvas.GetComponent<RectTransform>();
-            _canvasGroup = GetComponent<CanvasGroup>();
             if (_canvasGroup == null) _canvasGroup = gameObject.AddComponent<CanvasGroup>();
         }
 
@@ -82,15 +83,24 @@ namespace YummySort.UI
 
         public void LinkRuntime(FoodRuntime runtime)
         {
+            if (_iconImage == null) Awake();
+
+            if (runtime == null || runtime.Data == null)
+            {
+                Debug.LogWarning("[FoodItem] Không tìm thấy FoodData tương ứng với foodId trong LevelData. Hãy kiểm tra lại Food Id trong Resources/Data/Foods.");
+                _iconImage.enabled = false;
+                gameObject.SetActive(false);
+                return;
+            }
+
             if (_runtime != null)
                 _runtime.OnStateChanged -= HandleStateChanged;
 
             _runtime = runtime;
             _runtime.OnStateChanged += HandleStateChanged;
 
-            if (_iconImage == null) Awake(); // Ensure icon image is ready
-
             _iconImage.sprite = runtime.Data.icon;
+            _iconImage.enabled = (_iconImage.sprite != null);
             UpdateVisuals(runtime.CurrentState);
         }
 
@@ -108,13 +118,13 @@ namespace YummySort.UI
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (Mathf.Approximately(Time.timeScale, 0f)) return;
             if (_runtime == null) return;
 
             if (IsWandTargeting)
             {
                 if (_currentPlate != null)
                 {
-                    // Wand can target any plate that has items, even if item clicked is front layer
                     ShelfPlate.NotifyPlateSelected(_currentPlate);
                 }
                 return;
@@ -136,30 +146,34 @@ namespace YummySort.UI
 
         public void OnBeginDrag(PointerEventData eventData)
         {
+            if (Mathf.Approximately(Time.timeScale, 0f)) return;
             if (IsHammerTargeting || IsWandTargeting) return;
             if (_runtime == null || _runtime.CurrentState == FoodState.Blocked) return;
+
+            AudioManager.Instance?.PlayPickFood();
 
             if (_flyBackCoroutine != null) StopCoroutine(_flyBackCoroutine);
 
             _originalParent = transform.parent;
             _originalLocalPosition = transform.localPosition;
-            
+
             // Capture visual size before reparenting
             Vector3 originalLossyScale = transform.lossyScale;
 
             // Move to top layer during drag
             transform.SetParent(_canvas.transform, false);
-            
+
             // Maintain visual size relative to canvas scale, plus 1.15x boost
             float targetScale = (originalLossyScale.x / _canvas.transform.lossyScale.x) * 1.15f;
             transform.localScale = new Vector3(targetScale, targetScale, 1f);
-            
+
             _canvasGroup.blocksRaycasts = false;
             UpdateDragPosition(eventData);
         }
 
         public void OnDrag(PointerEventData eventData)
         {
+            if (Mathf.Approximately(Time.timeScale, 0f)) return;
             if (IsHammerTargeting) return;
             if (_runtime == null || _runtime.CurrentState == FoodState.Blocked) return;
             UpdateDragPosition(eventData);
@@ -178,6 +192,7 @@ namespace YummySort.UI
 
         public void OnEndDrag(PointerEventData eventData)
         {
+            if (Mathf.Approximately(Time.timeScale, 0f)) return;
             if (IsHammerTargeting) return;
             if (_runtime == null || _runtime.CurrentState == FoodState.Blocked) return;
 
@@ -190,8 +205,8 @@ namespace YummySort.UI
             foreach (var result in results)
             {
                 // Ignore other FoodItems when looking for the target plate
-                if (result.gameObject.GetComponentInParent<FoodItem>() != null && 
-                    result.gameObject.GetComponentInParent<FoodItem>() != this) 
+                if (result.gameObject.GetComponentInParent<FoodItem>() != null &&
+                    result.gameObject.GetComponentInParent<FoodItem>() != this)
                     continue;
 
                 targetPlate = result.gameObject.GetComponentInParent<ShelfPlate>();
@@ -207,6 +222,7 @@ namespace YummySort.UI
                     if (_currentPlate != null) _currentPlate.RemoveItem(this);
                     _currentPlate = targetPlate;
                     _currentPlate.PlaceItem(this, slot);
+                    AudioManager.Instance?.PlayDropFood();
                     return;
                 }
             }
@@ -217,6 +233,7 @@ namespace YummySort.UI
 
         private void StartFlyBack()
         {
+            AudioManager.Instance?.PlayInvalidMove();
             if (_flyBackCoroutine != null) StopCoroutine(_flyBackCoroutine);
             _flyBackCoroutine = StartCoroutine(FlyBackRoutine());
         }
@@ -225,7 +242,7 @@ namespace YummySort.UI
         {
             Vector3 startPos = transform.position;
             Vector3 startScale = transform.localScale;
-            
+
             float elapsed = 0;
             while (elapsed < flyBackDuration)
             {
@@ -339,6 +356,7 @@ namespace YummySort.UI
                 if (_currentPlate != null) _currentPlate.RemoveItem(this);
                 _currentPlate = plate;
                 _currentPlate.PlaceItem(this, slot);
+                AudioManager.Instance?.PlayDropFood();
             }
         }
 

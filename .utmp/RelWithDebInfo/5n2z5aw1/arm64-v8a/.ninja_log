@@ -1,0 +1,23 @@
+# ninja log v5
+25	4523	8186715929625176	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	462f3e47e190aacd
+101	1298	8186715897540560	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	763d208dca1fc48f
+1300	2235	8186715905912415	C:/Users/LOQ/OneDrive - ptit.edu.vn/Documents/tk-dh game/GiuaKi/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/5n2z5aw1/obj/arm64-v8a/libswappywrapper.so	e1198bf5188ec7ba
+35	3091	8186715914932449	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	2bd51b0c5c5ec8dd
+59	2932	8186715913497535	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	bd39ad2ee3a28bae
+79	3073	8186715914581051	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	c29d40ef72ac1936
+1	3575	8186715919590755	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	efe4ce2b36f9c4dc
+14	3140	8186715915310082	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	bdf348efce85c155
+90	4106	8186715925608485	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	174b8e501fb32a15
+47	4235	8186715926904758	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	e225ba56ee6e05d
+4524	4765	8186715932146816	C:/Users/LOQ/OneDrive - ptit.edu.vn/Documents/tk-dh game/GiuaKi/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/5n2z5aw1/obj/arm64-v8a/libgame.so	aaf6d7ea67467665
+123	718	8186896873735819	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	763d208dca1fc48f
+719	1568	8186896880479891	C:/Users/LOQ/OneDrive - ptit.edu.vn/Documents/tk-dh game/GiuaKi/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/5n2z5aw1/obj/arm64-v8a/libswappywrapper.so	e1198bf5188ec7ba
+93	2942	8186896896142398	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	bd39ad2ee3a28bae
+37	3011	8186896896542740	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	2bd51b0c5c5ec8dd
+27	3144	8186896897822952	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	bdf348efce85c155
+82	3188	8186896898304210	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	c29d40ef72ac1936
+49	3206	8186896898397615	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	efe4ce2b36f9c4dc
+60	3562	8186896902181260	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	174b8e501fb32a15
+70	3669	8186896903369050	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	e225ba56ee6e05d
+14	4014	8186896906815798	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	462f3e47e190aacd
+4014	4190	8186896908587440	C:/Users/LOQ/OneDrive - ptit.edu.vn/Documents/tk-dh game/GiuaKi/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/5n2z5aw1/obj/arm64-v8a/libgame.so	aaf6d7ea67467665

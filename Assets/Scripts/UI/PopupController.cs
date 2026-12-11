@@ -41,12 +41,14 @@ namespace YummySort.UI
         private const string UNLOCK_KEY = "BoostersUnlocked_v1";
         private int _startedLevelIndex = 1;
         private bool _hasHandledWin = false;
+        private bool _hasHandledLose = false;
         private bool _isTransitioning = false;
 
         private void Awake()
         {
             _startedLevelIndex = Mathf.Max(1, PlayerPrefs.GetInt("CurrentLevelIndex", 1));
             _hasHandledWin = false;
+            _hasHandledLose = false;
             _isTransitioning = false;
 
             if (unlockBoosterPanel == null)
@@ -78,6 +80,7 @@ namespace YummySort.UI
         {
             _startedLevelIndex = Mathf.Max(1, PlayerPrefs.GetInt("CurrentLevelIndex", 1));
             _hasHandledWin = false;
+            _hasHandledLose = false;
             _isTransitioning = false;
 
             if (_levelController != null)
@@ -136,6 +139,7 @@ namespace YummySort.UI
 
         public void ShowPause()
         {
+            AudioManager.Instance?.PlayButtonClick();
             if (pausePanel != null) pausePanel.SetActive(true);
         }
 
@@ -162,6 +166,7 @@ namespace YummySort.UI
         public void Revive()
         {
             AudioManager.Instance?.PlayButtonClick();
+            _hasHandledLose = false;
 
             if (losePanel != null)
                 losePanel.SetActive(false);
@@ -238,6 +243,8 @@ namespace YummySort.UI
             if (_hasHandledWin) return;
             _hasHandledWin = true;
 
+            AudioManager.Instance?.PlayWin();
+
             int validStars = Mathf.Clamp(starCount, 1, 3);
 
             int prevBest = PlayerPrefs.GetInt($"LevelStars_{_startedLevelIndex}", 0);
@@ -286,6 +293,10 @@ namespace YummySort.UI
 
         private void HandleLose()
         {
+            if (_hasHandledLose) return;
+            _hasHandledLose = true;
+
+            AudioManager.Instance?.PlayLose();
             if (losePanel != null) losePanel.SetActive(true);
         }
 

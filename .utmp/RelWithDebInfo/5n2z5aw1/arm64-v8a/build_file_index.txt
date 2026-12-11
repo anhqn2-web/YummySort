@@ -1,0 +1,3 @@
+C:\Users\LOQ\OneDrive - ptit.edu.vn\Documents\tk-dh game\GiuaKi\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+C:\Users\LOQ\OneDrive - ptit.edu.vn\Documents\tk-dh game\GiuaKi\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\FramePacing\CMakeLists.txt
+C:\Users\LOQ\OneDrive - ptit.edu.vn\Documents\tk-dh game\GiuaKi\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt
