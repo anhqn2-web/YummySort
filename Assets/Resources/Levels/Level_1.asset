@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae722fdab4e43a148a1721ea76ad6413, type: 3}
+  m_Name: Level_1
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Data.LevelData
+  levelId: 1
+  foodInstances:
+  - instanceId: 8ee9d975e58a40c897f99c99abbc8b07
+    foodId: banhBao
+    plateIndex: 0
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: f4cee06c34494ad683143720c98c3490
+    foodId: sandwich
+    plateIndex: 1
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: c3cce4a6277446468ad76b77939fec79
+    foodId: banhCuon
+    plateIndex: 2
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 08c68d4bfb1d46418c92c6930069fee0
+    foodId: banhBao
+    plateIndex: 3
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 6711fc4bf2164395ac25b60004d0f16b
+    foodId: duiGa
+    plateIndex: 4
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 2c2ddb3a81104bd7b0c1ba7ceff41c60
+    foodId: duiGa
+    plateIndex: 5
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: ee4940301d554d34a8b2dfd4f8162418
+    foodId: banhBao
+    plateIndex: 6
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 0792b7d6dc164f97991ff70d43341cfc
+    foodId: duiGa
+    plateIndex: 7
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: a4be72ba22254336950b9490de58f00e
+    foodId: banhBao
+    plateIndex: 8
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 7691d39975834f249c1ccc9b71fd9ec8
+    foodId: banhBao
+    plateIndex: 10
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 5aad521c6758451c88417c5fd88bb89d
+    foodId: banhCuon
+    plateIndex: 11
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: ad3942bfd9a94902815891a84bb542a2
+    foodId: banhBao
+    plateIndex: 12
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: e5853973c0a84f258f92a9533d257af9
+    foodId: duiGa
+    plateIndex: 13
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: ac1f71fbd0e242ecbdf8531e1c193249
+    foodId: sandwich
+    plateIndex: 15
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 5b888e846109417e8c23ba167781efd1
+    foodId: banhCuon
+    plateIndex: 16
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 035a15806fa64e178dd08ae6e8099544
+    foodId: duiGa
+    plateIndex: 17
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 8bd176728f9a4c7c83bd005adbeaca16
+    foodId: duiGa
+    plateIndex: 19
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: b5c2be7912b248a3b11d993f5284e9f7
+    foodId: sandwich
+    plateIndex: 20
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  startTimeSeconds: 120
+  starTimeThresholds: {x: 75, y: 40}
+  enabledBoosters:
+  - wand
+  - hammer
+  - shuffle
+  - chefBear
+  coinReward: 50

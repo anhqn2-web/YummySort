@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae722fdab4e43a148a1721ea76ad6413, type: 3}
+  m_Name: Level_5
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Data.LevelData
+  levelId: 5
+  foodInstances:
+  - instanceId: 252bb4c80fb4426ea6a560a9c970a464
+    foodId: hotdog
+    plateIndex: 0
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 094fc4ffbc934860bf1148ea24339dbb
+    foodId: duiGa
+    plateIndex: 1
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: f0c7a73ca4e34e2bb8ad03756eef38b3
+    foodId: cupcake
+    plateIndex: 2
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 97459c4fab2d4f7aa7962ac4aa9dc040
+    foodId: hotdog
+    plateIndex: 3
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 9a0eb90b0aa24164b6b9dce782d8b2ad
+    foodId: sandwich
+    plateIndex: 4
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 1bc1ebd5bbff4bbfb4e2338c1e02c005
+    foodId: cupcake
+    plateIndex: 5
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: f0341aec8fab42a98455aad832c3b2f6
+    foodId: cupcake
+    plateIndex: 7
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: b7138fd9f7f84c85884337899ccfae92
+    foodId: fries
+    plateIndex: 7
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 9099de820e9f4739bf253d141ca315da
+    foodId: banhBao
+    plateIndex: 8
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 6530662c72b344b194bbf8318b59f735
+    foodId: banhBao
+    plateIndex: 9
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 7f2f11ab6c3a40218234271e72f2f3f7
+    foodId: sandwich
+    plateIndex: 10
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: e00ccea2c2974a2f88a587a9c94141ea
+    foodId: hotdog
+    plateIndex: 10
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: ef7a5a380f6f40b483d7a745b8a640c5
+    foodId: hotdog
+    plateIndex: 11
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: b17b7a69bffc47fabc157345cd758d23
+    foodId: cupcake
+    plateIndex: 12
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 14b639fb23ac457dbf81018848c3a639
+    foodId: duiGa
+    plateIndex: 12
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 89e64b47de9046199c76e608b525e917
+    foodId: sandwich
+    plateIndex: 14
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 3a41ffa420d74e57ba8e6fec01082564
+    foodId: hotdog
+    plateIndex: 14
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 56368843349f42c08c57fdb909ad4fc9
+    foodId: banhBao
+    plateIndex: 15
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 65d157cff78e48d0a1a5a3ca9b96bbac
+    foodId: cupcake
+    plateIndex: 16
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 88314cbbd1884fc194c9daae0c4d6a46
+    foodId: hotdog
+    plateIndex: 17
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 71f3fbbaa9284204b531f3372a1d8d4f
+    foodId: fries
+    plateIndex: 18
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 3e8643e565104f2c94636b9c6c49c3cb
+    foodId: duiGa
+    plateIndex: 19
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 926237ec11924cbc99770769d1da5cc4
+    foodId: cupcake
+    plateIndex: 20
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: c0238bf41736455483b854a603024a15
+    foodId: fries
+    plateIndex: 20
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  startTimeSeconds: 115
+  starTimeThresholds: {x: 65, y: 30}
+  enabledBoosters:
+  - wand
+  - hammer
+  - shuffle
+  - chefBear
+  coinReward: 60

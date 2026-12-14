@@ -1,0 +1,258 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae722fdab4e43a148a1721ea76ad6413, type: 3}
+  m_Name: Level_11
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Data.LevelData
+  levelId: 11
+  foodInstances:
+  - instanceId: 661d8dd06108419b8b65155087969849
+    foodId: duiGa
+    plateIndex: 0
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 5518f767e3384cc889418aff1eb8eab1
+    foodId: comCuon
+    plateIndex: 0
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: b589203ab55a4ddbbc41a6d34b71c57d
+    foodId: comCuon
+    plateIndex: 1
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 3326cf04b7f2404ea1ea6be4e50423f8
+    foodId: sandwich
+    plateIndex: 1
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: b4f2498ee53849aa85dc6477f16f48cd
+    foodId: shushi
+    plateIndex: 2
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 07f6c4f692ff4c8ab95676299188af59
+    foodId: duiGa
+    plateIndex: 3
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 2e5a4d75eb0f4561a1068945a19104f0
+    foodId: fries
+    plateIndex: 3
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: bc4d8dfed46b42b597a4a3fcdc15772a
+    foodId: sandwich
+    plateIndex: 4
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 9390fac1ca9e42039fa0ba642a5d16b8
+    foodId: fries
+    plateIndex: 4
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: a63c088c1b134acd998da574ca678c90
+    foodId: banhCuon
+    plateIndex: 5
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: aeddd9511c73435caf3b6eedfbba3a04
+    foodId: banhBao
+    plateIndex: 5
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 6754e857bab24d5a82a7cae519f3ea89
+    foodId: comCuon
+    plateIndex: 6
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: b58017e0806f4e2fb7fae7ad9fca9749
+    foodId: cupcake
+    plateIndex: 6
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 57e89fba7b874933a4b48a80cc2bc2c9
+    foodId: cupcake
+    plateIndex: 7
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 7b7a40a1e43c4942ad1c191af48ab963
+    foodId: comCuon
+    plateIndex: 7
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 7429254e05814903ac5c1dcf4b9a128b
+    foodId: banhCuon
+    plateIndex: 8
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: e53736dc863343529f64a97daa70b9da
+    foodId: cupcake
+    plateIndex: 8
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 5176963477874957b11318d0fdde1787
+    foodId: banhCuon
+    plateIndex: 8
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 34a885c181d84c0f95e87b6a753d10d6
+    foodId: banhBao
+    plateIndex: 9
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 61ca6a2261a14f88931e145a9b635b48
+    foodId: fries
+    plateIndex: 9
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 29ba7870239f48669c21ef9bcc124bf2
+    foodId: duiGa
+    plateIndex: 10
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: b4bb6782b8404e01a5d892c2d967bc2b
+    foodId: banhBao
+    plateIndex: 11
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: a66dfdb03cff4779b805f72e133335b1
+    foodId: duiGa
+    plateIndex: 11
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: df8ed31e8dee40ea83349b7867943813
+    foodId: comCuon
+    plateIndex: 12
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 9253a9807c2849a9a5ca63b0615ec106
+    foodId: banhBao
+    plateIndex: 12
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 17df066abf9c45d699531f3daa0d900c
+    foodId: fries
+    plateIndex: 13
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: e800f95a02f146dcbe02d0573f7be462
+    foodId: banhBao
+    plateIndex: 13
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: c4d0277569b44ef79c673eeaa0af0259
+    foodId: banhBao
+    plateIndex: 14
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: ec0b5a94721248a98c15f4f6ddaaaa7f
+    foodId: sandwich
+    plateIndex: 14
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 75005afb3dca4aa99be76e17bfbca10d
+    foodId: banhCuon
+    plateIndex: 15
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: f16e7636d45340389ea77d5c834b4dda
+    foodId: banhCuon
+    plateIndex: 16
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 8fa5e6462b6d472ea8f966cb93b3692c
+    foodId: shushi
+    plateIndex: 17
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: d45c9a593dde4191b49205e32b1b94d3
+    foodId: duiGa
+    plateIndex: 17
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: ff9114bc0d664c49b7cbb84e1c734006
+    foodId: comCuon
+    plateIndex: 18
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 6f9a6ac89ac54fff8b3dcf602a9f4918
+    foodId: fries
+    plateIndex: 18
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: af295f526abb40fe9bfc322bef2e38b9
+    foodId: banhCuon
+    plateIndex: 19
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 18d57a824fed4497991c389985b3fa80
+    foodId: duiGa
+    plateIndex: 19
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: dd46167d829d4cabaef7f06f18c8e3f9
+    foodId: fries
+    plateIndex: 20
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: ce0d7cda99e149b089ecf53440182293
+    foodId: shushi
+    plateIndex: 20
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  startTimeSeconds: 100
+  starTimeThresholds: {x: 45, y: 20}
+  enabledBoosters:
+  - wand
+  - hammer
+  - shuffle
+  - chefBear
+  coinReward: 70

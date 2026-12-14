@@ -534,7 +534,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 1
+  m_FillAmount: 0.58
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -680,7 +680,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0.58
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -814,7 +814,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0%
+  m_text: 58%
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 825d4136f83ef7b48a7eea9d8ecf9950, type: 2}
   m_sharedMaterial: {fileID: -2696759688947890452, guid: 825d4136f83ef7b48a7eea9d8ecf9950, type: 2}

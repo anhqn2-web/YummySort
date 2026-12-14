@@ -1,0 +1,276 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae722fdab4e43a148a1721ea76ad6413, type: 3}
+  m_Name: Level_15
+  m_EditorClassIdentifier: Assembly-CSharp::YummySort.Data.LevelData
+  levelId: 15
+  foodInstances:
+  - instanceId: 25221c2643734e91b5891b5d81c23753
+    foodId: sandwich
+    plateIndex: 0
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 6f98df6a55204c6486501a91e0de403c
+    foodId: comCuon
+    plateIndex: 0
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 90f48797d313483397c4841afc92f778
+    foodId: pizza
+    plateIndex: 1
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 6d9bacc7f4a5465980cb42deaf248b73
+    foodId: pancake
+    plateIndex: 1
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: c2f78308ac6b4a6bb132dc681674e5e5
+    foodId: hotdog
+    plateIndex: 2
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 443e57d4fdc242db8b62dbb36bc706f0
+    foodId: pizza
+    plateIndex: 2
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 3ce6bbe3966146a4b4d2f963813626fc
+    foodId: pizza
+    plateIndex: 3
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: f6642f3e96014561979a19392e3a0c54
+    foodId: shushi
+    plateIndex: 3
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: aa0251a9758c471dbafdd79f9fb5ff72
+    foodId: comCuon
+    plateIndex: 4
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 41fa2e1e35934147bee9a174cb1a53d9
+    foodId: sandwich
+    plateIndex: 4
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: db373e8a30f348f683226f0182504ff3
+    foodId: pancake
+    plateIndex: 5
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 486b6af76bb04b69b9f455608e0fecf3
+    foodId: duiGa
+    plateIndex: 5
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 62e736762f66473fb9ad5bedb18ed629
+    foodId: duiGa
+    plateIndex: 6
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: bdc9ad0b83dd470c92a1c5621e521608
+    foodId: sandwich
+    plateIndex: 6
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: fcde230ef7ad4d189d926cca96a901b2
+    foodId: comCuon
+    plateIndex: 7
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 030c138153844ff78b39810c936e7c87
+    foodId: pancake
+    plateIndex: 7
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 9ab2407838ca4968a46f61cc1f6f3b0c
+    foodId: cupcake
+    plateIndex: 8
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 440c2fd741ec4c468ecea2666505bd55
+    foodId: hamburger
+    plateIndex: 8
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 3fdedb3f6df0488ca2b70a48c152f383
+    foodId: pizza
+    plateIndex: 9
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 66741dda04d8486aa5e76efaf82571e9
+    foodId: cupcake
+    plateIndex: 9
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 315b065003ac47c3838811eb6729896c
+    foodId: shushi
+    plateIndex: 10
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 12827059f42f4637b2f0f716afb3babf
+    foodId: cupcake
+    plateIndex: 10
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 21e574d04ad44cfbbdf537f51acdc50e
+    foodId: sandwich
+    plateIndex: 11
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: f3e0af120f5748ad83daa60619706fe0
+    foodId: pancake
+    plateIndex: 11
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 6dfac349b05d4bdea73e65dad9b1b4cb
+    foodId: pancake
+    plateIndex: 11
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 046442a3eade47fdbc7b9af844313e91
+    foodId: pancake
+    plateIndex: 12
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 970337cd821047e7a4eb7ffebadf49d0
+    foodId: shushi
+    plateIndex: 12
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 7a3de102d79346128622f03af568b909
+    foodId: hamburger
+    plateIndex: 13
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 90ea0b36aaab469f84935cee15581495
+    foodId: comCuon
+    plateIndex: 13
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: b89f7e09a1ed482bb9ee226e85e1e1a8
+    foodId: hotdog
+    plateIndex: 14
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: d69cd580956b497ca982ae082adc9ded
+    foodId: pizza
+    plateIndex: 14
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 30e9b61a59764a61876413170e054560
+    foodId: sandwich
+    plateIndex: 15
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 695113cfa7764aaf89feda468fbdb41b
+    foodId: duiGa
+    plateIndex: 16
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: b63f3b80d5af41f39a0da749838976ed
+    foodId: comCuon
+    plateIndex: 16
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 3832630b747c46ccaa8c6404ddc5fbd4
+    foodId: hamburger
+    plateIndex: 16
+    slotIndex: 1
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: cdd0408e513e43c0b0701e17991088ef
+    foodId: hotdog
+    plateIndex: 17
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 0951e969cc7a49d4ab890878516b6008
+    foodId: duiGa
+    plateIndex: 17
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 9c01aade9eaa4130b7ccb4797adf8092
+    foodId: duiGa
+    plateIndex: 18
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 9c0bb96d78d04f858946183de3ae1e7f
+    foodId: pizza
+    plateIndex: 19
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: f5dde4a3149542fe8d3b8d2ea8c776e3
+    foodId: sandwich
+    plateIndex: 19
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  - instanceId: 3df89855ccae45708023b4a3e4482c9e
+    foodId: duiGa
+    plateIndex: 20
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 9d049295fd1e44eba7e807a678e9a3ad
+    foodId: comCuon
+    plateIndex: 20
+    slotIndex: 0
+    layer: 1
+    blockerInstanceIds: []
+  startTimeSeconds: 100
+  starTimeThresholds: {x: 45, y: 20}
+  enabledBoosters:
+  - wand
+  - hammer
+  - shuffle
+  - chefBear
+  coinReward: 85

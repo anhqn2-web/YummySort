@@ -111,7 +111,6 @@ namespace YummySort.EditorTools
                     var so = AssetDatabase.LoadAssetAtPath<ScriptableObject>(path);
                     if (so != null)
                     {
-                        // Tự sửa số thứ tự màn nếu đang bị bằng 0
                         var tempSo = new SerializedObject(so);
                         if (AutoFixLevelNumber(tempSo, so.name))
                         {
@@ -400,14 +399,21 @@ namespace YummySort.EditorTools
             }
             GUI.backgroundColor = Color.white;
 
-            if (GUILayout.Button("Đảo ngẫu nhiên vị trí", GUILayout.Height(28)))
+            GUI.backgroundColor = Color.Lerp(Color.white, GetLayerAccentColor(_activeLayer), 0.35f);
+            if (GUILayout.Button($"Đảo tầng L{_activeLayer}", GUILayout.Height(28)))
+            {
+                ShuffleSingleLayer(itemsProp, _activeLayer);
+            }
+            GUI.backgroundColor = Color.white;
+
+            if (GUILayout.Button("Đảo toàn bộ kệ", GUILayout.Height(28)))
             {
                 ShuffleExistingItems(itemsProp);
                 NormalizePlateLayers(itemsProp);
             }
 
             GUI.backgroundColor = new Color(1f, 0.6f, 0.6f);
-            if (GUILayout.Button("Xóa sạch kệ", GUILayout.Width(115), GUILayout.Height(28)))
+            if (GUILayout.Button("Xóa sạch kệ", GUILayout.Width(105), GUILayout.Height(28)))
             {
                 if (EditorUtility.DisplayDialog("Xóa toàn bộ", "Xóa hết tất cả món ăn trên kệ của màn này?", "Xóa", "Hủy"))
                 {
@@ -833,6 +839,101 @@ namespace YummySort.EditorTools
             NormalizePlateLayers(itemsProp);
             RecalculateMaxLayer();
             _activeLayer = Mathf.Clamp(_activeLayer, 0, _maxLayerInLevel);
+        }
+
+        private void ShuffleSingleLayer(SerializedProperty itemsProp, int targetLayer)
+        {
+            List<int> layerIndices = new List<int>();
+            List<(int plate, int slot)> positions = new List<(int plate, int slot)>();
+
+            for (int i = 0; i < itemsProp.arraySize; i++)
+            {
+                var el = itemsProp.GetArrayElementAtIndex(i);
+                if (GetIntField(el, "layer", "Layer") == targetLayer)
+                {
+                    layerIndices.Add(i);
+                    positions.Add((
+                        GetIntField(el, "plateIndex", "PlateIndex"),
+                        GetIntField(el, "slotIndex", "SlotIndex")
+                    ));
+                }
+            }
+
+            if (layerIndices.Count < 2)
+            {
+                ShowNotification(new GUIContent($"Tầng L{targetLayer} cần ít nhất 2 món để đảo vị trí!"));
+                return;
+            }
+
+            for (int i = positions.Count - 1; i > 0; i--)
+            {
+                int r = UnityEngine.Random.Range(0, i + 1);
+                (positions[i], positions[r]) = (positions[r], positions[i]);
+            }
+
+            for (int k = 0; k < layerIndices.Count; k++)
+            {
+                var el = itemsProp.GetArrayElementAtIndex(layerIndices[k]);
+                SetIntField(el, positions[k].plate, "plateIndex", "PlateIndex");
+                SetIntField(el, positions[k].slot, "slotIndex", "SlotIndex");
+            }
+
+            // Tránh vô tình tạo 3 món giống nhau trên cùng 1 đĩa trong tầng này
+            for (int pass = 0; pass < 3; pass++)
+            {
+                bool swappedAny = false;
+                var plateFoods = new Dictionary<int, List<int>>();
+                foreach (int idx in layerIndices)
+                {
+                    int p = GetIntField(itemsProp.GetArrayElementAtIndex(idx), "plateIndex", "PlateIndex");
+                    if (!plateFoods.TryGetValue(p, out var list))
+                    {
+                        list = new List<int>();
+                        plateFoods[p] = list;
+                    }
+                    list.Add(idx);
+                }
+
+                foreach (var kv in plateFoods)
+                {
+                    if (kv.Value.Count < 3) continue;
+                    string f0 = GetStringField(itemsProp.GetArrayElementAtIndex(kv.Value[0]), "foodId", "FoodId");
+                    string f1 = GetStringField(itemsProp.GetArrayElementAtIndex(kv.Value[1]), "foodId", "FoodId");
+                    string f2 = GetStringField(itemsProp.GetArrayElementAtIndex(kv.Value[2]), "foodId", "FoodId");
+
+                    if (f0 == f1 && f1 == f2)
+                    {
+                        int targetIdx = kv.Value[2];
+                        int swapIdx = -1;
+                        foreach (int otherIdx in layerIndices)
+                        {
+                            var otherEl = itemsProp.GetArrayElementAtIndex(otherIdx);
+                            if (GetIntField(otherEl, "plateIndex", "PlateIndex") != kv.Key &&
+                                GetStringField(otherEl, "foodId", "FoodId") != f0)
+                            {
+                                swapIdx = otherIdx;
+                                break;
+                            }
+                        }
+
+                        if (swapIdx != -1)
+                        {
+                            var elA = itemsProp.GetArrayElementAtIndex(targetIdx);
+                            var elB = itemsProp.GetArrayElementAtIndex(swapIdx);
+                            int pA = GetIntField(elA, "plateIndex", "PlateIndex");
+                            int sA = GetIntField(elA, "slotIndex", "SlotIndex");
+                            SetIntField(elA, GetIntField(elB, "plateIndex", "PlateIndex"), "plateIndex", "PlateIndex");
+                            SetIntField(elA, GetIntField(elB, "slotIndex", "SlotIndex"), "slotIndex", "SlotIndex");
+                            SetIntField(elB, pA, "plateIndex", "PlateIndex");
+                            SetIntField(elB, sA, "slotIndex", "SlotIndex");
+                            swappedAny = true;
+                        }
+                    }
+                }
+                if (!swappedAny) break;
+            }
+
+            ShowNotification(new GUIContent($"Đã đảo ngẫu nhiên {layerIndices.Count} món trong tầng L{targetLayer}!"));
         }
 
         private void ShuffleExistingItems(SerializedProperty itemsProp)

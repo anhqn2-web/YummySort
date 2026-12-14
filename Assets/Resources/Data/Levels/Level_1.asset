@@ -14,61 +14,65 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::YummySort.Data.LevelData
   levelId: 1
   foodInstances:
-  - instanceId: a7c36a8d-246d-40f0-a8cf-c9222a19a828
-    foodId: banhBao
-    plateIndex: 0
+  - instanceId: 2f62e7bf-2026-4441-9c1c-8cd56d532465
+    foodId: hotdog
+    plateIndex: 18
     slotIndex: 0
     layer: 0
     blockerInstanceIds: []
-  - instanceId: 67e1d299-85e9-43cd-8f89-cdb947a0670d
-    foodId: banhBao
-    plateIndex: 0
-    slotIndex: 1
-    layer: 0
-    blockerInstanceIds: []
-  - instanceId: 23aefdf4-e8a3-4ef1-8d59-0136dd0e9e3a
-    foodId: banhBao
-    plateIndex: 1
+  - instanceId: da64517c-9bbf-453a-80df-12c97f60ddb0
+    foodId: pancake
+    plateIndex: 6
     slotIndex: 0
     layer: 0
     blockerInstanceIds: []
-  - instanceId: 01b3e407-d096-4def-9594-1928fbebbfeb
-    foodId: banhCuon
+  - instanceId: 219d6484-1954-466c-9a1e-d5ed6863ac28
+    foodId: shushi
+    plateIndex: 12
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 97b0a7de-cf3f-4778-844e-2404d7caa6b2
+    foodId: pancake
+    plateIndex: 15
+    slotIndex: 0
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 6a115772-f1f2-4625-9653-df79fd75034e
+    foodId: shushi
+    plateIndex: 7
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 8a7b2035-27cc-4277-905f-802481d27d3b
+    foodId: hotdog
     plateIndex: 2
     slotIndex: 0
     layer: 0
     blockerInstanceIds: []
-  - instanceId: a9a491e9-c098-43f7-a7ce-ea63f5cbc526
-    foodId: banhCuon
-    plateIndex: 2
+  - instanceId: aa53a261-ca49-4a98-8997-49c71d5d15f2
+    foodId: pancake
+    plateIndex: 9
+    slotIndex: 2
+    layer: 0
+    blockerInstanceIds: []
+  - instanceId: 2cd3005e-5676-4f6b-ba73-1970b197c8b9
+    foodId: shushi
+    plateIndex: 0
     slotIndex: 1
     layer: 0
     blockerInstanceIds: []
-  - instanceId: 9ec4fe81-9e8a-41c7-84ad-90dd82742728
-    foodId: banhCuon
-    plateIndex: 3
-    slotIndex: 0
+  - instanceId: 7e0ecb1b-0042-40fd-a976-3e2ddec3511d
+    foodId: hotdog
+    plateIndex: 20
+    slotIndex: 2
     layer: 0
-    blockerInstanceIds: []
-  - instanceId: 7ef10543-f0c9-4a99-831a-275162c77ea3
-    foodId: comCuon
-    plateIndex: 4
-    slotIndex: 0
-    layer: 0
-    blockerInstanceIds: []
-  - instanceId: f999420f-c658-4fa0-9cc6-9ea7999934c4
-    foodId: comCuon
-    plateIndex: 4
-    slotIndex: 1
-    layer: 0
-    blockerInstanceIds: []
-  - instanceId: 47f8039b-0c65-4dce-bc63-58798b508548
-    foodId: comCuon
-    plateIndex: 4
-    slotIndex: 0
-    layer: 1
     blockerInstanceIds: []
   startTimeSeconds: 120
-  starTimeThresholds: {x: 80, y: 40}
-  enabledBoosters: []
-  coinReward: 100
+  starTimeThresholds: {x: 75, y: 40}
+  enabledBoosters:
+  - wand
+  - hammer
+  - shuffle
+  - chefBear
+  coinReward: 50
